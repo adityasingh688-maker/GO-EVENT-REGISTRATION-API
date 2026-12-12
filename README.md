@@ -119,3 +119,14 @@ More example requests are available in the `api-test/` folder as `.http` files, 
 ## License
 
 This project is for learning and portfolio purposes.
+
+## Containerisation & Deployment
+
+- **Docker:** multi-stage `Dockerfile` (Go build, distroless runtime, non-root user).
+- **Kubernetes:** manifests in `k8s/` (Deployment, Service, PVC for SQLite, TLS Ingress).
+- **Secrets (created on the cluster, not in the repo):**
+  - `kubectl create secret generic app-secrets --from-literal=JWT_SECRET=<value>`
+  - `kubectl create secret tls events-tls --cert=tls.crt --key=tls.key`
+- **CI/CD:** `.github/workflows/ci-cd.yml` builds and pushes the image to GHCR on every push to `main`, then deploys to the cluster using a self-hosted runner (local minikube).
+- **TLS:** the Ingress terminates HTTPS with a self-signed certificate for `events.local`.
+- **Test:** `curl -k https://events.local/events`
