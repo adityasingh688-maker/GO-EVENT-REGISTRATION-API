@@ -1,3 +1,5 @@
 api.db
 *.db
 .env
+tls.key
+tls.crt
