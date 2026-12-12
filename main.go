@@ -12,5 +12,9 @@ func main() {
 
 	routes.RegisterRouts(server)
 
+	server.GET("/version", func(c *gin.Context) {
+		c.JSON(200, gin.H{"version": "v2"})
+	})
+
 	server.Run(":8080") // localhost:8080
 }
