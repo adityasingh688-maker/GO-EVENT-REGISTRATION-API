@@ -22,6 +22,11 @@ spec:
         - name: api
           image: ghcr.io/adityasingh688-maker/go-event-registration-api:latest
           imagePullPolicy: IfNotPresent
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           ports:
             - containerPort: 8080
           env:

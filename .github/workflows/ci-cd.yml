@@ -3,12 +3,33 @@ name: CI/CD
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 env:
   IMAGE: ghcr.io/adityasingh688-maker/go-event-registration-api
 
 jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Semgrep scan
+        run: >
+          semgrep scan
+          --config p/golang
+          --config p/dockerfile
+          --config p/kubernetes
+          --config p/secrets
+          --metrics=off
+          --error .
+
   build-and-push:
+    needs: semgrep
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: read
