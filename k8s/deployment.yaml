@@ -22,16 +22,19 @@ spec:
         - name: api
           image: ghcr.io/adityasingh688-maker/go-event-registration-api:latest
           imagePullPolicy: IfNotPresent
+          securityContext:
+            privileged: true              # TEST MISTAKE 1: privileged container
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           ports:
             - containerPort: 8080
           env:
             - name: GIN_MODE
               value: release
             - name: JWT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: app-secrets
-                  key: JWT_SECRET
+              value: "supersecret"        # TEST MISTAKE 2: hardcoded password
           readinessProbe:
             httpGet:
               path: /events
